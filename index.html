@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BIPP AI Labs: Inclusive AI, built for the public interest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/black.min.css" />
+<style>
+  /* Same BIPP · ISB palette and type as bipp.html. All sizes are px on a 1280×720 canvas that Reveal scales. */
+  :root {
+    --ink:#192890; --accent:#4E72D6; --panel:#EEF2F8; --line:rgba(25,40,144,.18);
+    --text:#2B3444; --muted:#5B6577;
+    --forest:#2A7A50; --market:#A3620C; --data:#3E66C8;
+    --display:'Playfair Display',serif; --body:'Inter',sans-serif;
+  }
+  body { background:#fff; }
+  .reveal { font-family:var(--body); background:#fff; font-size:17px; color:var(--text); }
+  .reveal .slides { text-align:left; font-variant-numeric:lining-nums; }
+  .reveal .slides section { height:720px; padding:0; font-size:17px; line-height:1.5; }
+  .reveal img { margin:0; max-width:none; max-height:none; display:block; }
+  .reveal p { margin:0; }
+  .reveal button { font-family:var(--body); font-size:inherit; color:inherit; text-align:left; border:0; background:none; padding:0; cursor:pointer; line-height:inherit; }
+  .reveal button:focus-visible, .reveal a:focus-visible { outline:3px solid #E8A838; outline-offset:2px; }
+  .reveal .progress { color:var(--accent); height:3px; }
+  .reveal .controls { font-size:7px; color:var(--accent); }
+  .t-forest { --t:var(--forest); --tint:#E8F3ED; }
+  .t-market { --t:var(--market); --tint:#FBF1E2; }
+  .t-data { --t:var(--data); --tint:#E8EEFB; }
+
+  /* header: fixed, full viewport width, like the other decks */
+  #g-header { position:fixed; top:0; left:0; width:100%; z-index:50; display:none; align-items:center; justify-content:space-between; background:#fff; border-bottom:2px solid var(--accent); box-sizing:border-box; font-family:var(--body); }
+  #g-label { font-weight:600; letter-spacing:.08em; color:#1B2C50; }
+  #g-header img { display:block; width:auto; }
+
+  .slide { position:absolute; inset:0; padding:78px 64px 0; box-sizing:border-box; }
+  .reveal h1, .reveal h2 { font-family:var(--body); color:var(--ink); text-transform:none; letter-spacing:-.02em; margin:0; text-shadow:none; }
+  .reveal h2 { font-size:36px; font-weight:800; line-height:1.15; }
+  .reveal .tagline { font-size:17px; font-style:italic; font-weight:500; color:var(--accent); margin-top:6px; }
+  .body { position:absolute; left:64px; right:64px; top:168px; bottom:58px; }
+  .lab { font-size:14px; font-weight:700; color:var(--t,var(--ink)); margin-bottom:3px; }
+  .cap { font-size:14px; color:var(--muted); line-height:1.4; }
+  .pill { display:inline-block; font-size:14px; font-weight:600; border-radius:99px; padding:3px 13px; background:var(--t); color:#fff; white-space:nowrap; }
+  .pill.soft { background:var(--tint,#EEF2F8); color:var(--t,var(--ink)); }
+  .foot { position:absolute; left:64px; bottom:20px; font-size:14px; color:var(--muted); }
+  .reveal .fragment.beat { display:none; }
+  @keyframes up { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+  .present .up { animation:up .55s ease both; }
+  .present .up.d1 { animation-delay:.1s; } .present .up.d2 { animation-delay:.2s; } .present .up.d3 { animation-delay:.3s; }
+
+  /* 1 cover */
+  .cv-left { position:absolute; left:64px; top:52px; width:500px; bottom:40px; }
+  .cv-left > img { height:56px; }
+  .cv-rule { width:40px; height:3px; background:var(--accent); margin:34px 0 22px; }
+  .reveal h1 { font-family:var(--display); font-size:50px; font-weight:700; line-height:1.16; color:#0e2145; }
+  .reveal .cv-sub { font-size:19px; color:var(--muted); margin-top:18px; max-width:440px; }
+  .cv-nav { position:absolute; bottom:0; left:0; right:40px; }
+  .reveal .cv-nav button { display:flex; justify-content:space-between; width:100%; padding:10px 4px; border-top:1px solid var(--line); font-weight:600; color:var(--ink); transition:padding .2s, background .2s; }
+  .reveal .cv-nav button:hover { background:var(--panel); padding-left:12px; padding-right:12px; }
+  .cv-nav i { font-style:normal; color:var(--accent); }
+  .cv-right { position:absolute; left:620px; right:0; top:0; bottom:0; overflow:hidden; }
+  .cv-right img { width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
+  @keyframes zoom { from{transform:scale(1.07)} to{transform:none} }
+  .present .cv-right img { animation:zoom 1.6s ease both; }
+  .cv-right div { position:absolute; inset:auto 0 0; padding:130px 44px 46px; background:linear-gradient(to top,rgba(10,22,70,.92),rgba(10,22,70,.6) 45%,transparent); color:#fff; font-family:var(--display); font-size:28px; font-weight:700; }
+
+  /* 2 problem → solution, survey vs map */
+  .ps { display:grid; grid-template-rows:1fr 1fr; gap:18px; position:absolute; left:0; top:0; bottom:0; width:690px; }
+  .reveal .ps button { display:grid; grid-template-columns:1fr 1.15fr; gap:26px; background:var(--panel); border-left:3px solid var(--t); border-radius:0 8px 8px 0; padding:20px 24px; align-content:center; transition:background .2s, transform .2s; }
+  .reveal .ps button:hover { background:var(--tint); transform:translateX(4px); }
+  .ps b { color:var(--ink); font-size:19px; display:block; line-height:1.3; margin-bottom:4px; }
+  .ps .st { margin-top:10px; display:block; font-size:15px; color:var(--muted); }
+  .ps .st .pill { margin-right:8px; }
+  .survey { position:absolute; right:0; top:0; width:420px; bottom:0; }
+  .survey .pic { position:relative; height:408px; border-radius:8px; overflow:hidden; background:#E3E8F1; }
+  .survey .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 60%; }
+  .survey .pic img.grey { filter:grayscale(1) contrast(.25) brightness(1.35); }
+  .survey .pic img.hue { clip-path:circle(0 at 50% 50%); transition:clip-path 1.5s ease; }
+  .survey.whole img.hue { clip-path:circle(90% at 50% 50%); }
+  .survey svg { position:absolute; inset:0; width:100%; height:100%; transition:opacity .6s; }
+  .survey.whole svg { opacity:0; }
+  .seg { display:flex; background:var(--panel); border-radius:99px; padding:4px; margin-bottom:12px; }
+  .reveal .seg button { flex:1; text-align:center; padding:6px 10px; border-radius:99px; font-size:15px; font-weight:600; color:var(--muted); transition:.25s; white-space:nowrap; }
+  .reveal .seg button.on { background:var(--t); color:#fff; }
+
+  /* 3 steps + stage */
+  .steps { display:flex; flex-direction:column; gap:10px; }
+  .reveal .step { display:flex; gap:16px; padding:15px 18px; border-left:3px solid transparent; border-radius:0 8px 8px 0; transition:.35s; width:100%; }
+  .reveal .step:hover { background:#F6F8FC; }
+  .step .n { font-family:var(--display); font-size:26px; font-weight:700; color:var(--t); line-height:1.1; width:20px; flex:none; }
+  .step b { display:block; color:var(--ink); font-size:19px; line-height:1.3; margin-bottom:3px; }
+  .reveal .step.on { background:var(--panel); border-left-color:var(--t); }
+  .stage { position:relative; overflow:hidden; border-radius:10px; background:var(--panel); }
+  .scene { position:absolute; inset:0; opacity:0; visibility:hidden; transition:opacity .6s, visibility .6s; }
+  .scene.on { opacity:1; visibility:visible; }
+  .scene > img { width:100%; height:100%; object-fit:cover; }
+  .chips { position:absolute; left:20px; bottom:20px; right:20px; display:flex; flex-wrap:wrap; gap:8px; }
+  .chips span { background:rgba(255,255,255,.95); color:var(--ink); font-weight:600; font-size:15px; padding:5px 14px; border-radius:99px; opacity:0; transform:translateY(-40px); transition:.5s; }
+  .scene.on .chips span { opacity:1; transform:none; transition-delay:calc(.35s + var(--i)*.18s); }
+  .pins circle { transform-box:fill-box; transform-origin:center; transform:scale(0); transition:transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .scene.on .pins circle { transform:none; transition-delay:calc(.2s + var(--i)*.08s); }
+
+  /* 4 stats + magnifier */
+  .stats { width:372px; display:flex; flex-direction:column; justify-content:space-between; position:absolute; top:0; bottom:4px; left:0; }
+  .num { font-family:var(--display); font-weight:800; font-size:40px; line-height:1.1; color:var(--t); white-space:nowrap; }
+  .zoomable { position:relative; cursor:zoom-in; }
+  .zoomable > img { width:100%; height:100%; }
+  .lens { position:absolute; left:0; top:0; width:184px; height:184px; border-radius:50%; border:3px solid #fff; box-shadow:0 4px 22px rgba(14,33,69,.45); pointer-events:none; opacity:0; transition:opacity .15s; background-repeat:no-repeat; background-color:#fff; z-index:5; }
+  .fig { position:absolute; top:0; }
+
+  /* 5 expanding cards */
+  .tri { position:absolute; inset:0 0 72px; display:flex; gap:16px; }
+  .mcard { flex:1 1 0; min-width:0; background:var(--panel); border-radius:10px; overflow:hidden; transition:flex-grow .55s cubic-bezier(.4,0,.2,1), background .3s; cursor:pointer; position:relative; }
+  .mcard.on { flex-grow:2.1; background:var(--tint); cursor:default; }
+  .mcard .ph { height:170px; background:#DDE5F3; overflow:hidden; }
+  .mcard .ph img { width:100%; height:100%; object-fit:cover; }
+  .mcard .tx { padding:16px 20px; }
+  .reveal .mcard .ttl { display:flex; justify-content:space-between; align-items:center; width:100%; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+  .mcard .more { position:absolute; left:20px; top:284px; width:500px; opacity:0; visibility:hidden; transition:opacity .25s; }
+  .mcard.on .more { opacity:1; visibility:visible; transition-delay:.35s; }
+  .facts { display:flex; gap:26px; }
+  .facts .num { font-size:30px; }
+  .facts .cap { max-width:150px; }
+  .sumbar { position:absolute; left:0; right:0; bottom:0; height:54px; display:flex; align-items:center; gap:12px; }
+  .sumbar .pill.todo { background:#fff; color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--ink); }
+  .reveal input[type=range] { display:block; width:100%; accent-color:var(--t); margin:4px 0 8px; cursor:pointer; }
+
+  /* 6 problem, then solution */
+  .duo { position:absolute; left:500px; right:0; top:0; bottom:0; display:grid; grid-template-rows:1fr 1fr; gap:16px; }
+  .qa { background:var(--panel); border-left:3px solid var(--t); border-radius:0 8px 8px 0; padding:14px 24px; display:flex; flex-direction:column; justify-content:center; }
+  .qa .q { font-size:20px; font-weight:600; color:var(--ink); line-height:1.35; }
+  .qa .a { margin-top:12px; position:relative; min-height:104px; }
+  .qa .ans { opacity:0; transform:translateY(10px); transition:.45s; }
+  .qa.on .ans { opacity:1; transform:none; }
+  .reveal .qa .ask { position:absolute; left:0; top:8px; padding:8px 18px; border-radius:99px; background:var(--t); color:#fff; font-weight:600; transition:opacity .25s; z-index:2; }
+  .reveal .qa.on .ask { opacity:0; pointer-events:none; }
+  .ans .pill { margin:8px 8px 0 0; }
+
+  /* 7 pipeline */
+  .pipe { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+  .reveal .pipe .pb { background:var(--panel); border-radius:8px; padding:12px 16px; height:156px; display:flex; flex-direction:column; transition:.35s; position:relative; }
+  .pb .n { font-family:var(--display); font-weight:700; font-size:22px; color:var(--t); line-height:1.1; }
+  .pb b { display:block; color:var(--ink); font-size:17px; }
+  .pb span { font-size:15px; line-height:1.4; display:block; }
+  .reveal .pipe .pb.on { background:var(--t); color:#fff; }
+  .pb.on b, .pb.on .n { color:#fff; }
+  .pb.on::after { content:''; position:absolute; left:50%; bottom:-9px; margin-left:-10px; border:10px solid transparent; border-bottom:0; border-top-color:var(--t); }
+  .vs { position:absolute; left:0; right:300px; top:176px; bottom:0; }
+  .vs svg { width:100%; height:100%; display:block; }
+  .vside { position:absolute; right:0; width:272px; top:176px; bottom:0; display:flex; flex-direction:column; justify-content:space-between; }
+  .vside b { color:var(--ink); font-size:18px; display:block; line-height:1.3; }
+  @keyframes wave { 0%,100%{transform:scaleY(.3)} 50%{transform:scaleY(1)} }
+  .wv rect { transform-box:fill-box; transform-origin:center; animation:wave 1.1s ease-in-out infinite; animation-delay:calc(var(--i)*-.13s); }
+  .draw { opacity:0; }
+  .scene.on .draw { opacity:1; transition:opacity .4s; transition-delay:calc(.25s + var(--i)*.2s); }
+
+  /* 8 measures */
+  .reveal .mrow { display:grid; grid-template-columns:150px 1fr; width:100%; padding:11px 14px; border-bottom:1px solid var(--line); border-left:3px solid transparent; transition:.25s; }
+  .reveal .mrow:hover { background:#F6F8FC; }
+  .reveal .mrow.on { background:var(--tint); border-left-color:var(--t); }
+  .mrow b { color:var(--t); }
+  .sub { font-size:19px; font-weight:700; color:var(--ink); }
+  .reveal .sub { margin-bottom:8px; }
+  .how { display:flex; gap:14px; margin-top:12px; }
+  .how i { flex:none; width:34px; height:34px; border-radius:50%; background:var(--t); color:#fff; font-style:normal; font-weight:700; display:grid; place-items:center; }
+  .how b { color:var(--ink); display:block; line-height:1.3; }
+
+  /* 9 zones */
+  .zmap { position:absolute; left:0; top:0; width:676px; height:478px; }
+  .zmap > img { position:absolute; inset:0; transition:opacity .35s; }
+  .zlist { position:absolute; left:716px; right:0; top:0; }
+  .reveal .zk { display:flex; align-items:center; gap:12px; width:100%; padding:7px 12px; border-radius:6px; transition:.2s; }
+  .reveal .zk:hover { background:var(--panel); }
+  .reveal .zk.on { background:var(--tint); font-weight:700; color:var(--ink); }
+  .zk i { width:22px; height:18px; border:1px solid #555; flex:none; }
+
+  /* 10 stall */
+  .haat { position:absolute; left:400px; width:440px; top:0; bottom:0; }
+  .haat .stage { height:388px; }
+  .haat .stage svg { width:100%; height:100%; display:block; }
+  .haat .seg { margin:14px 0 0; }
+  .metric { background:var(--panel); border-radius:10px; position:absolute; right:0; width:280px; height:225px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; transition:background .4s, color .4s; }
+  .metric .num { font-size:62px; }
+  .metric p { padding:0 22px; }
+  .metric.on { background:var(--t); color:#fff; }
+  .metric.on .num { color:#fff; }
+  .hl { opacity:0; transition:opacity .4s; transition-delay:calc(var(--i)*.15s); }
+  .s1 .name, .s2 .name, .s2 .amt { opacity:1; }
+  @keyframes scan { 0%,100%{transform:translateX(-120px)} 50%{transform:translateX(120px)} }
+  .phone { animation:scan 5s ease-in-out infinite; transition:opacity .4s; }
+  .s1 .phone, .s2 .phone { opacity:0; }
+
+  /* 11 data */
+  .proj { position:absolute; left:0; width:530px; top:0; bottom:0; display:grid; grid-template-rows:1fr 1fr; gap:16px; }
+  .proj .q { font-size:18px; }
+  .reveal .proj .q { margin-bottom:8px; }
+  .reveal .proj .so { margin-bottom:10px; }
+  .proj .pill { margin-right:8px; }
+  .donut { position:absolute; left:570px; right:0; top:0; height:212px; display:flex; gap:26px; align-items:center; }
+  .donut svg { width:206px; height:206px; flex:none; }
+  .donut circle { cursor:pointer; transition:stroke-width .2s; }
+  .reveal .dk { display:flex; gap:12px; align-items:center; width:100%; padding:6px 10px; border-radius:6px; }
+  .reveal .dk.on { background:var(--panel); }
+  .dk i { width:14px; height:14px; border-radius:3px; flex:none; }
+  .dk b { color:var(--ink); margin-left:auto; }
+  .pairs { position:absolute; left:570px; right:0; top:226px; bottom:0; background:var(--panel); border-radius:10px; padding:14px 20px; }
+  .pairs .seg { background:#fff; margin-bottom:10px; }
+  .pairrow { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .pair { text-align:center; font-size:14px; }
+  .pair .two { display:flex; gap:8px; justify-content:center; margin-bottom:4px; }
+  .pair svg { width:104px; height:74px; border-radius:5px; background:#CFE0F2; transition:.4s; }
+  .pair .del { opacity:.22; filter:grayscale(1); }
+  .verdict { font-weight:700; font-size:15px; color:var(--ink); }
+  .verdict.bad { color:#B42318; }
+
+  /* 12 future */
+  .navy .body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+  .reveal .navy h2 { color:#fff; }
+  .reveal .navy .tagline { color:#C9D4F5; }
+  .fcard { background:#fff; border-radius:10px; padding:20px 26px; }
+  .fcard .ttl { display:flex; justify-content:space-between; align-items:center; font-size:23px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+  .reveal .fcard ul { margin:0; padding-left:20px; display:block; }
+  .plat { display:flex; gap:14px; margin:20px 0; height:250px; }
+  .plat .keys { width:190px; display:flex; flex-direction:column; gap:8px; }
+  .reveal .plat .keys button { flex:1; padding:0 14px; background:var(--panel); border-radius:6px; font-weight:600; color:var(--ink); transition:.25s; }
+  .reveal .plat .keys button.on { background:var(--ink); color:#fff; }
+  .plat svg { flex:1; min-width:0; height:100%; }
+  .layer { transition:opacity .4s; opacity:.16; }
+  .layer.on { opacity:1; }
+  .tri3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:20px 0 8px; }
+  .reveal .tri3 button { text-align:center; font-weight:600; font-size:15px; color:var(--ink); }
+  .tri3 .im { height:152px; border-radius:6px; overflow:hidden; margin-bottom:5px; background:var(--panel); transition:.2s; }
+  .tri3 img { width:100%; height:100%; object-fit:cover; }
+  .tri3 .on .im { box-shadow:0 0 0 4px var(--accent); }
+  .reveal .say { min-height:56px; margin-bottom:8px; }
+
+  @media (prefers-reduced-motion:reduce) { .reveal *, .reveal *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div id="g-header"><span id="g-label"></span><img src="media/bipp.png" alt="ISB Bharti Institute of Public Policy" /></div>
+<div class="reveal"><div class="slides">
+
+<!-- 1 · COVER -->
+<section>
+  <div class="cv-left">
+    <img src="media/bipp.png" alt="ISB Bharti Institute of Public Policy" class="up" />
+    <div class="cv-rule"></div>
+    <h1 class="up d1">Inclusive AI, built for the public interest</h1>
+    <p class="cv-sub up d2">The problems we work on, how we are solving them, and what comes next</p>
+    <nav class="cv-nav up d3" aria-label="Sections">
+      <button data-go="1">Forests <i>→</i></button>
+      <button data-go="5">Communities <i>→</i></button>
+      <button data-go="7">Food and rural markets <i>→</i></button>
+      <button data-go="10">Better data for public decisions <i>→</i></button>
+      <button data-go="11">Future plans <i>→</i></button>
+    </nav>
+  </div>
+  <div class="cv-right"><img src="media/ai-labs/cover.jpg" alt="Forest guards photograph a tree with a phone during training" /><div>BIPP AI Labs</div></div>
+  <aside class="notes">BIPP AI Labs is the AI initiative of the Bharti Institute of Public Policy at ISB. This deck covers nine tools for forests, rural food markets and public data. They are designed around what people in the field already have: an ordinary phone and their own language. The photo shows forest guards learning to record trees on a phone.</aside>
+</section>
+
+<!-- 2 · FORESTS -->
+<section data-label="Forests" data-steps="2" class="t-forest">
+  <div class="slide"><h2 class="up">Forests are too large to measure by hand</h2><p class="tagline up d1">Two problems, and the tools we built for them</p>
+    <div class="body">
+      <div class="ps up d2">
+        <button data-go="2"><span><span class="lab">The problem</span><br>Field teams can survey only small patches of very large forests</span>
+          <span><span class="lab">How we solve it</span><b>Forest Resource Inventory Mapping</b>Field records and satellite images map what grows across the whole forest<span class="st"><span class="pill">In use</span>5 states</span></span></button>
+        <button data-go="4"><span><span class="lab">The problem</span><br>Knowing how much carbon a forest holds means measuring every tree by hand</span>
+          <span><span class="lab">How we solve it</span><b>Measuring forest carbon</b>Phone photos give each tree's species and diameter; height comes next<span class="st"><span class="pill">In development</span>2 of 3 steps worked on</span></span></button>
+      </div>
+      <div class="survey up d3" id="survey">
+        <div class="seg"><button data-step="0">Surveyed by hand</button><button data-step="1">Mapped with AI</button></div>
+        <div class="pic"><img class="grey" src="media/ai-labs/bamboo-tall.jpg" alt="" /><img class="hue" src="media/ai-labs/bamboo-tall.jpg" alt="Close-up of the Gadchiroli bamboo map, darker green where bamboo is denser" />
+          <svg viewBox="0 0 420 408"><defs><clipPath id="patches"><circle cx="92" cy="96" r="25"/><circle cx="300" cy="70" r="22"/><circle cx="205" cy="190" r="26"/><circle cx="82" cy="292" r="22"/><circle cx="205" cy="322" r="24"/></clipPath></defs>
+            <image href="media/ai-labs/bamboo-tall.jpg" x="0" y="-111" width="420" height="593" clip-path="url(#patches)"/>
+            <g fill="none" stroke="#192890" stroke-width="2.5"><circle cx="92" cy="96" r="25"/><circle cx="300" cy="70" r="22"/><circle cx="205" cy="190" r="26"/><circle cx="82" cy="292" r="22"/><circle cx="205" cy="322" r="24"/></g></svg></div>
+        <p class="cap" style="margin-top:8px" id="surveycap"></p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">The map on the right is real output. It shows about 3,000 sq km of bamboo in Gadchiroli, shaded by density. The circled patches are an illustration of how little a field team can cover. Forest maps are in use in Himachal Pradesh, Andhra Pradesh, Maharashtra, Odisha and Jharkhand. The forest carbon work has its own slide shortly.</aside>
+</section>
+
+<!-- 3 · HOW THE MAPPING WORKS -->
+<section data-label="Forests · Forest Resource Inventory Mapping" data-steps="3" class="t-forest">
+  <div class="slide"><h2 class="up">Field records teach a model to map the whole forest</h2><p class="tagline up d1">From known spots on the ground to every part of the landscape</p>
+    <div class="body">
+      <div class="steps up d2" style="width:440px">
+        <button class="step" data-step="0"><span class="n">1</span><span><b>Record trees on the ground</b>Forest staff note which trees grow at known spots, using a phone</span></button>
+        <button class="step" data-step="1"><span class="n">2</span><span><b>Add the view from space</b>Satellite images are combined with soil, slope and tree-height data</span></button>
+        <button class="step" data-step="2"><span class="n">3</span><span><b>Map every part of the forest</b>The model learns what each type of tree looks like from space, then maps the rest</span></button>
+      </div>
+      <div class="up d3" style="position:absolute;left:0;width:440px;bottom:0"><p class="lab">In use in five states</p><p style="margin-bottom:10px">Himachal Pradesh, Andhra Pradesh, Maharashtra, Odisha and Jharkhand</p><p class="lab">Who it helps</p><p>Forest departments planning conservation, and communities managing their forests</p></div>
+      <div class="stage up d3" style="position:absolute;left:480px;right:0;top:0;bottom:22px">
+        <div class="scene" data-scene="0"><img src="media/ai-labs/field.jpg" alt="Forest guards photograph a tree with a phone" /></div>
+        <div class="scene" data-scene="1"><img src="media/ai-labs/satellite.jpg" alt="Satellite view of the Gadchiroli landscape" /><div class="chips"><span style="--i:0">Satellite images</span><span style="--i:1">+ Soil</span><span style="--i:2">+ Slope</span><span style="--i:3">+ Tree height</span></div></div>
+        <div class="scene" data-scene="2"><img src="media/ai-labs/bamboo-close.jpg" alt="Close-up of the Gadchiroli bamboo map" /><div class="chips"><span style="--i:0">Bamboo in Gadchiroli, darker where it is denser</span></div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Field teams can only visit small patches. We use what they record there to train a model, which then reads satellite images for the whole landscape. Radar satellites see through cloud and optical satellites pick up colour and season. We give extra weight to look-alike species in training, so the model learns the hard cases. A fifth of the field points are held back to test the result.</aside>
+</section>
+
+<!-- 4 · GADCHIROLI -->
+<section data-label="Forests · Forest Resource Inventory Mapping" class="t-forest">
+  <div class="slide"><h2 class="up">In Gadchiroli, we mapped about 3,000 km² of bamboo</h2><p class="tagline up d1">Move over either image to look closer</p>
+    <div class="body">
+      <div class="stats up d2">
+        <div><div class="num" data-count="3000" data-pre="~" data-suf=" km²">~3,000 km²</div>of bamboo mapped across the district</div>
+        <div><div class="num" data-count="81.5" data-suf="%">81.5%</div>correct overall, tested on unseen field points</div>
+        <div><div class="num" data-count="84.7" data-suf="%">84.7%</div>of places marked as bamboo were bamboo</div>
+        <div><div class="num" data-count="10" data-suf=" metres">10 metres</div>is the size of each square the model reads</div>
+      </div>
+      <div class="fig up d2" style="left:440px;width:238px"><div class="zoomable" style="height:466px" data-zoom="3"><img src="media/ai-labs/gadchiroli-satellite.jpg" alt="Satellite view of Gadchiroli" /></div><p class="cap" style="margin-top:6px">The landscape from space</p></div>
+      <div class="fig up d3" style="left:760px;width:392px"><div class="zoomable" style="height:466px;width:326px" data-zoom="3.2"><img src="media/ai-labs/bamboo-all.jpg" alt="Map of Gadchiroli showing bamboo in low, medium and high density" /></div><p class="cap" style="margin-top:6px">Bamboo, from low (orange) to high density (dark green)</p></div>
+    </div>
+    <p class="foot">Accuracy figures are for Gadchiroli only</p>
+  </div>
+  <aside class="notes">This is the most detailed example of the method so far. The map shows where bamboo grows and how dense it is, summarised for every hectare. The accuracy figures come from field points kept aside for testing: 81.53 percent overall, and 84.65 percent precision for bamboo. They are for Gadchiroli and should not be read as the accuracy in the other states.</aside>
+</section>
+
+<!-- 5 · CARBON -->
+<section data-label="Forests · Measuring forest carbon" data-steps="3" class="t-forest">
+  <div class="slide"><h2 class="up">Three measurements tell us how much carbon a tree holds</h2><p class="tagline up d1">Two are developed, and the third is starting next</p>
+    <div class="body">
+      <div class="tri up d2">
+        <div class="mcard" data-step="0"><div class="ph"><img src="media/ai-labs/bark.jpg" alt="Close-up photos of bark from different trees" /></div><div class="tx"><button class="ttl">1. Species <span class="pill">Developed</span></button><p><b>BarkVisionAI</b> names the tree from a photo of its bark</p></div>
+          <div class="more"><div class="facts"><div><div class="num">156,001</div><p class="cap">bark photos, published as open data</p></div><div><div class="num">13</div><p class="cap">species it can recognise</p></div><div><div class="num">87.4%</div><p class="cap">of trees named correctly in testing</p></div></div></div></div>
+        <div class="mcard" data-step="1"><div class="ph"><img src="media/ai-labs/trunk.jpg" alt="Tree trunk shaded green where the AI has outlined it" /></div><div class="tx"><button class="ttl">2. Diameter <span class="pill">Developed</span></button><p><b>MonoDBH</b> reads the trunk's width from one phone photo</p></div>
+          <div class="more"><div style="display:grid;grid-template-columns:1fr 170px;gap:24px;align-items:center">
+            <div><label class="cap">Trunk fills <b id="pxv">600</b> of 4,000 pixels<input type="range" id="px" min="200" max="1400" step="20" value="600" /></label><label class="cap">Photo taken from <b id="dv">2.0</b> metres<input type="range" id="dist" min="1" max="4" step="0.1" value="2" /></label></div>
+            <div style="text-align:center"><div class="num" id="dbh" style="font-size:34px">39.1 cm</div><p class="cap">Worked example, not an accuracy result</p></div></div></div></div>
+        <div class="mcard" data-step="2"><div class="ph"><svg viewBox="0 0 400 170" style="width:100%;height:100%;display:block"><rect x="190" y="100" width="18" height="56" fill="#56646C"/><circle cx="199" cy="68" r="50" fill="#2A7A50"/><g stroke="#192890" stroke-width="2.5" fill="none"><path d="M284 20V154M278 28l6-9 6 9M278 146l6 9 6-9"/></g></svg></div><div class="tx"><button class="ttl">3. Height <span class="pill" style="background:#fff;color:var(--ink)">Starting next</span></button><p><b>Tree height</b> estimated from a photo, to complete the set</p></div>
+          <div class="more"><p>Until this step is ready, photos alone cannot give a full carbon estimate.</p></div></div>
+      </div>
+      <div class="sumbar"><span class="pill">✓ Species</span>+<span class="pill">✓ Diameter</span>+<span class="pill todo">Height</span>→<span><b style="color:var(--t)">Together:</b> a standard forestry formula turns all three into the carbon each tree stores</span></div>
+    </div>
+  </div>
+  <aside class="notes">This is our initiative to measure forest carbon with a phone. We have worked on two of the three measurements and will start on the third, height.
+
+Species (BarkVisionAI): 156,001 bark photos of 13 species, taken in Himachal Pradesh and Odisha during 2024 and published as open data in Scientific Data, 2026. 87.4 percent of trees named correctly in testing, the best of seven models compared. It recognises these 13 species only.
+
+Diameter (MonoDBH): the photo is taken from a known distance, the AI outlines the trunk, and the camera details turn that into centimetres. For example, a trunk filling 600 of 4,000 pixels at 2 metres works out at 39.1 cm. That is a worked example, not an accuracy result. The paper is under review and the trunk photos are open data.
+
+Height: this is the next step. Until it is ready we cannot give a full carbon estimate from photos alone.</aside>
+</section>
+
+<!-- 6 · COMMUNITIES -->
+<section data-label="Communities" data-steps="3" class="t-forest">
+  <div class="slide"><h2 class="up">Language keeps people out of forest decisions</h2><p class="tagline up d1">Two tools that work in the languages people speak</p>
+    <div class="body">
+      <div class="fig up d2" style="left:0;width:464px"><img src="media/ai-labs/meeting.jpg" alt="Illustrated village meeting under a tree, from a training video" style="width:464px;height:462px;object-fit:cover;border-radius:10px" /><p class="cap" style="margin-top:7px">Scene from an AI Video Engine training video (illustration)</p></div>
+      <div class="duo up d3">
+        <div class="qa" data-upto="1"><p class="lab">The problem</p><p class="q">Villages decide in spoken meetings, but forest plans are written in other languages</p><div class="a"><button class="ask" data-step="1">How we solve it →</button><div class="ans"><p class="lab">How we solve it</p><p><b>Van Saathi.</b> Records the meeting, drafts a forest plan and reads it back aloud for the village to approve</p><span class="pill">Pilot</span>Gondia, Maharashtra</div></div></div>
+        <div class="qa" data-upto="2"><p class="lab">The problem</p><p class="q">Training in local languages is slow and costly to produce</p><div class="a"><button class="ask" data-step="2">How we solve it →</button><div class="ans"><p class="lab">How we solve it</p><p><b>AI Video Engine.</b> Turns one trusted guide into a series of narrated videos; people approve each stage</p><span class="pill">Being tested</span>Andhra Pradesh Forest Department</div></div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Van Saathi starts and ends with voice, so nobody needs to read to take part. The first AI Video Engine series is 24 videos, about two hours in total, in Hindi and Telugu, made from one guide on claiming community forest rights. Legal wording is kept exact.</aside>
+</section>
+
+<!-- 7 · VAN SAATHI -->
+<section data-label="Communities · Van Saathi" data-steps="5" class="t-forest">
+  <div class="slide"><h2 class="up">Van Saathi turns a village meeting into a forest plan</h2><p class="tagline up d1">Villages with forest rights decide together, by talking. Van Saathi works by voice from start to finish.</p>
+    <div class="body">
+      <div class="pipe up d2">
+        <button class="pb" data-step="0"><span class="n">1</span><b>Record</b><span>The village meeting is recorded on a phone, even without internet</span></button>
+        <button class="pb" data-step="1"><span class="n">2</span><b>Write down</b><span>Speech becomes text in the local language, showing who said what</span></button>
+        <button class="pb" data-step="2"><span class="n">3</span><b>Pick out decisions</b><span>Topics and decisions are marked in the record</span></button>
+        <button class="pb" data-step="3"><span class="n">4</span><b>Draft the plan</b><span>The record is joined with maps of the village forest to draft a plan</span></button>
+        <button class="pb" data-step="4"><span class="n">5</span><b>Read it back</b><span>The plan is read aloud for the village to review and approve</span></button>
+      </div>
+      <div class="stage vs up d3" id="vs"></div>
+      <div class="vside up d3"><div><b>Nobody needs to read to take part</b>People speak, then hear the plan</div><div><b>Up to 20 speakers told apart</b>In one meeting recording</div><div><span class="pill" style="margin-bottom:6px">Pilot</span><br>Gondia, Maharashtra</div></div>
+    </div>
+    <p class="foot">Illustration of the process, not a real meeting record</p>
+  </div>
+  <aside class="notes">The village assembly, or Gram Sabha, has the final say: the AI only drafts, and people approve. Key voices are enrolled once per village with their voice profile linked to a study ID, not a name. The work is at pilot stage in Gondia, so we are not claiming results yet.</aside>
+</section>
+
+<!-- 8 · INFRASTRUCTURE PLANNING -->
+<section data-label="Food and rural markets · Infrastructure Planning" class="t-market">
+  <div class="slide"><h2 class="up">Where would a new village market help the most?</h2><p class="tagline up d1">Choose a measure to see what it adds</p>
+    <div class="body">
+      <div class="up d2" style="width:590px">
+        <p class="sub">What we looked at in Samastipur, Bihar</p>
+        <button class="mrow"><b>Markets</b><span>About 890 village markets, mapped on the ground</span></button>
+        <button class="mrow"><b>People</b><span>Where the district's 4.26 million residents live</span></button>
+        <button class="mrow"><b>Local economy</b><span>How bright each area is at night, seen from space</span></button>
+        <button class="mrow"><b>Travel</b><span>Distance by road to the nearest market</span></button>
+        <p class="sub" style="margin-top:26px">How it became a plan</p>
+        <div class="how"><i>1</i><div><b>Give each measure equal weight</b>so that no single one decides the result</div></div>
+        <div class="how"><i>2</i><div><b>Group similar places into five zones</b>and check the groups hold up on the map</div></div>
+      </div>
+      <div class="up d3" style="position:absolute;left:640px;right:0;top:0"><div class="stage" style="height:412px" id="mstage"></div><p class="cap" style="margin-top:8px" id="mcap"></p></div>
+    </div>
+  </div>
+  <aside class="notes">Families far from a market have less access to fresh, nutritious food, but planners have had no clear picture of where the gaps are. Road distance matters: a market may look close on a map and still be a long walk. Population figures come from WorldPop, night lights from NASA, and roads from the national rural roads programme, PMGSY. The equal weighting applies to population, night lights and road distance.</aside>
+</section>
+
+<!-- 9 · FIVE ZONES -->
+<section data-label="Food and rural markets · Infrastructure Planning" class="t-market">
+  <div class="slide"><h2 class="up">Five zones show where new markets are needed</h2><p class="tagline up d1">Choose a zone to see it alone, or move over the map to look closer</p>
+    <div class="body">
+      <div class="zoomable zmap up d2" data-zoom="2.6" id="zmap"><img src="media/ai-labs/zones-all.jpg" alt="Map of Samastipur district divided into five market-access zones" /></div>
+      <div class="zlist up d3">
+        <p class="sub">How to read the map</p>
+        <button class="zk" data-z=""><i style="background:linear-gradient(90deg,#4e4e4e 20%,#f00 20% 40%,#a3ff73 40% 60%,#ff0 60% 80%,#0070ff 80%)"></i>All five zones</button>
+        <button class="zk" data-z="urban"><i style="background:#4e4e4e"></i>Urban service hubs</button>
+        <button class="zk" data-z="growth"><i style="background:#f00"></i>Rural growth centres</button>
+        <button class="zk" data-z="intermediate"><i style="background:#a3ff73"></i>Intermediate service areas</button>
+        <button class="zk" data-z="underserved"><i style="background:#ff0"></i>Underserved settlements</button>
+        <button class="zk" data-z="sparse"><i style="background:#0070ff"></i>Sparse rural areas</button>
+        <div style="display:flex;gap:24px;margin:18px 0 16px"><div style="width:206px"><div class="num" style="font-size:30px" data-count="4.26" data-dec="2" data-suf=" million">4.26 million</div>people live in the district covered</div><div style="width:200px"><div class="num" style="font-size:30px" data-count="2904" data-suf=" km²">2,904 km²</div>studied, with about 890 markets</div></div>
+        <p class="lab">Completed</p><p>Planners can see which areas are poorly served before choosing a site</p>
+      </div>
+    </div>
+    <p class="foot">Samastipur district, Bihar</p>
+  </div>
+  <aside class="notes">Yellow areas are the underserved settlements: people live there but markets are hard to reach. The study is complete. It shows where markets are needed; we do not have information on markets built as a result, so please do not imply that.</aside>
+</section>
+
+<!-- 10 · HAATVISIONAI -->
+<section data-label="Food and rural markets · HaatVisionAI" data-steps="3" class="t-market">
+  <div class="slide"><h2 class="up">HaatVisionAI measures the food on sale in markets</h2><p class="tagline up d1">One phone video, no weighing scales</p>
+    <div class="body">
+      <div class="up d2" style="width:360px"><p class="lab">The problem</p><p style="margin-bottom:22px">Weekly markets, or haats, feed many rural families, yet how much nutritious food they offer is rarely measured</p><p class="lab">How we solve it</p><p style="margin-bottom:22px">A surveyor films the stalls on a phone. The AI names each food and estimates how much is on sale, with no weighing scales</p><p class="lab">Why it matters</p><p style="margin-bottom:26px">Shows planners what food is really available</p><span class="pill" style="margin-right:8px">Pilot</span>Samastipur, Bihar</div>
+      <div class="haat up d3"><div class="stage" id="stall"></div><div class="seg"><button data-step="0">Film the stall</button><button data-step="1">Name the food</button><button data-step="2">Estimate amount</button></div></div>
+      <div class="metric up d3" id="m1" style="top:0"><div class="num" data-count="95" data-suf="%">95%</div><p>of foods recognised correctly</p></div>
+      <div class="metric up d3" id="m2" style="top:241px"><div class="num" data-count="14" data-suf="%">14%</div><p>error when estimating how much is on sale</p></div>
+    </div>
+    <p class="foot">The stall is an illustration; both figures come from testing</p>
+  </div>
+  <aside class="notes">A haat is a weekly village market. The phone's motion sensors track how it moves, which lets the system estimate volume without placing a reference object next to the food. The tool is at pilot stage; both figures come from testing.</aside>
+</section>
+
+<!-- 11 · BETTER DATA -->
+<section data-label="Better data for public decisions" class="t-data">
+  <div class="slide"><h2 class="up">Good decisions need data that is cheaper and cleaner</h2><p class="tagline up d1">Two projects that work together</p>
+    <div class="body">
+      <div class="proj up d2">
+        <div class="qa"><p class="lab">The problem</p><p class="q">Farmer income surveys depend on memory, cost a lot and are hard to repeat</p><p class="lab">How we solve it</p><p class="so"><b>Income Baseline.</b> Combines phone data, satellite images and field photos to estimate income in more detail than surveys alone</p><div><span class="pill">Ongoing</span>Odisha</div></div>
+        <div class="qa"><p class="lab">The problem</p><p class="q">Surveys collect thousands of photos, full of repeats and mistakes</p><p class="lab">How we solve it</p><p class="so"><b>Image Data Cleaning Pipeline.</b> Finds repeated photos, keeps one original, and checks that each photo shows what the survey asked for</p><div><span class="pill">Version 1 completed</span>Cleaned the Income Baseline photos</div></div>
+      </div>
+      <div class="donut up d3" id="donut">
+        <svg viewBox="0 0 206 206" role="img" aria-label="Survey photos: 70.4 percent kept, 29.6 percent repeats removed"><g fill="none" transform="rotate(-90 103 103)"><circle data-k="0" cx="103" cy="103" r="80" stroke="#3E66C8"/><circle data-k="1" cx="103" cy="103" r="80" stroke="#AEB7C6"/></g><text x="103" y="108" text-anchor="middle" font-size="27" font-weight="800" fill="#192890" id="dnum"></text><text x="103" y="128" text-anchor="middle" font-size="14" fill="#5B6577" id="dlab"></text></svg>
+        <div style="flex:1"><p class="sub">15,197 survey photos checked</p><button class="dk" data-k="0"><i style="background:#3E66C8"></i>Kept<b>70.4%</b></button><button class="dk" data-k="1"><i style="background:#AEB7C6"></i>Repeats removed<b>29.6%</b></button></div>
+      </div>
+      <div class="pairs up d3" id="pairs"><div class="seg"><button>Simple similarity check</button><button>With AI review</button></div>
+        <div class="pairrow"><div class="pair"><div class="two" id="pA"></div>Same house, photographed twice<div class="verdict"></div></div><div class="pair"><div class="two" id="pB"></div>Two houses that look alike<div class="verdict"></div></div></div>
+        <p class="cap" style="margin-top:8px">AI review kept about 3,000 look-alike photos that a simple similarity check would have deleted</p></div>
+    </div>
+    <p class="foot">House pictures are illustrations</p>
+  </div>
+  <aside class="notes">These two projects work together: the cleaning pipeline prepared the field photos for the Odisha income study. The income work is still under way, so we are not claiming an accuracy figure yet. Simple tools confuse similar-looking houses with the same house photographed twice; the AI review step prevents that.</aside>
+</section>
+
+<!-- 12 · FUTURE -->
+<section data-label="Future plans" data-background-color="#192890" class="navy t-forest">
+  <div class="slide"><h2 class="up">What we are building next</h2><p class="tagline up d1">Bringing the tools together, and seeing the forest in finer detail</p>
+    <div class="body">
+      <div class="fcard up d2"><div class="ttl">Intelligence platform <span class="pill">In progress</span></div><p>Brings the tools we have already developed into one place, so one location tells the whole story</p>
+        <div class="plat" id="plat"><div class="keys"><button>Forest maps</button><button>Tree species</button><button>Trunk diameter</button><button>Village meetings</button></div><svg viewBox="0 0 290 196" aria-hidden="true"></svg></div>
+        <p class="lab">First version</p><ul><li>Forest Intelligence Layer for Himachal Pradesh</li><li>Our forest maps are already in use in the state</li></ul></div>
+      <div class="fcard up d3"><div class="ttl">Drone and satellite AI <span class="pill" style="background:var(--panel);color:var(--ink)">Planned</span></div><p>Combines the wide view of satellites with the fine detail of drones, checked against field records</p>
+        <div class="tri3" id="tri3"><button><div class="im"><img src="media/ai-labs/satellite-sm.jpg" alt="Satellite view of forest in Gadchiroli" /></div>Satellite</button><button><div class="im"><svg viewBox="0 0 160 104" style="width:100%;height:100%;display:block"><g stroke="#192890" stroke-width="5"><path d="M50 26L110 78M110 26L50 78"/></g><rect x="64" y="40" width="32" height="24" rx="4" fill="#192890"/><g fill="#A9C4D8" stroke="#192890" stroke-width="2"><circle cx="46" cy="24" r="17"/><circle cx="114" cy="24" r="17"/><circle cx="46" cy="80" r="17"/><circle cx="114" cy="80" r="17"/></g></svg></div>Drone</button><button><div class="im"><img src="media/ai-labs/field-sm.jpg" alt="Forest guards record a tree on a phone" /></div>Field records</button></div>
+        <p class="say" id="say"></p>
+        <p class="lab">What it could make possible</p><ul><li>Tree height and canopy size measured from above</li><li>More detailed forest maps, and changes noticed sooner</li></ul></div>
+    </div>
+  </div>
+  <aside class="notes">Intelligence platform: so far each tool answers one question. The platform joins them by place, so that a forest officer can look at one location and see what grows there, what has been measured and what the community has decided. We are building the first version, the Forest Intelligence Layer, for Himachal Pradesh. The four boxes show the idea for the platform as a whole; not every tool is necessarily part of the Himachal version today. The state's Forest Department has already worked with us to photograph tree bark in six forest divisions.
+
+Drone and satellite AI: this is planned, and we have no results yet. Satellites cover whole districts, but our 10-metre maps cannot pick out single trees. Drones can, but each flight covers a small area. The idea is to use drone images over sample areas to teach the AI, then apply what it learns to satellite images across the landscape. It could also support the tree height step in our forest carbon work. Sites, partners, timeline and budget are still to be agreed.</aside>
+</section>
+
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const on = (els, i) => els.forEach((e, k) => e.classList.toggle('on', k === i));
+const scenes = list => list.map((s, i) => `<div class="scene" data-scene="${i}">${s}</div>`).join('');
+
+/* ── slide 7: drawn scenes ── */
+const bars = (x, y, n, h, c) => `<g class="wv" fill="${c}">` + Array.from({length:n}, (_, i) => `<rect style="--i:${(i * 7) % 11}" x="${x + i * 12}" y="${y - h / 2}" width="6" height="${h}" rx="3"/>`).join('') + '</g>';
+const T = (x, y, s, o = '') => `<text x="${x}" y="${y}" font-family="Inter" font-size="15" font-weight="600" fill="#192890" ${o}>${s}</text>`;
+const person = (x, y, c) => `<g fill="${c}"><circle cx="${x}" cy="${y}" r="13"/><path d="M${x-22} ${y+44}q0-27 22-27t22 27z"/></g>`;
+const C3 = ['#2A7A50', '#4E72D6', '#A3620C'];
+const lines = tags => [0, 1, 2, 3].map(i => {
+  const y = 34 + i * 60, s = [0, 1, 0, 2][i], w = [470, 390, 500, 430][i], t = tags && tags[i], c = t ? '#E8A838' : '#C3CDE2';
+  return `<g class="draw" style="--i:${i}"><circle cx="50" cy="${y+14}" r="14" fill="${C3[s]}"/>${T(76, y + 19, 'Speaker ' + (s + 1))}<rect x="180" y="${y+2}" width="${w}" height="9" rx="4" fill="${c}"/><rect x="180" y="${y+19}" width="${w * .6}" height="9" rx="4" fill="${c}"/>${t ? `<rect x="${w+200}" y="${y}" width="92" height="28" rx="14" fill="#192890"/><text x="${w+246}" y="${y+19}" text-anchor="middle" font-family="Inter" font-size="14" font-weight="600" fill="#fff">${t}</text>` : ''}</g>`;
+}).join('');
+const doc = `<rect x="440" y="22" width="300" height="234" rx="8" fill="#fff" stroke="#192890" stroke-width="1.5"/><path d="M440 60V30a8 8 0 0 1 8-8h284a8 8 0 0 1 8 8v30z" fill="#192890"/><text x="590" y="47" text-anchor="middle" font-family="Inter" font-size="16" font-weight="700" fill="#fff">Draft forest plan</text><path d="M462 88q40-18 70 4t24 62-52 30-46-34z" fill="#BFDCCB" stroke="#2A7A50" stroke-width="2"/><g fill="#C3CDE2"><rect x="584" y="84" width="130" height="9" rx="4"/><rect x="584" y="106" width="110" height="9" rx="4"/><rect x="584" y="128" width="124" height="9" rx="4"/><rect x="584" y="150" width="90" height="9" rx="4"/><rect x="462" y="212" width="250" height="9" rx="4"/><rect x="462" y="230" width="200" height="9" rx="4"/></g>`;
+const V = s => `<svg viewBox="0 0 852 276">${s}</svg>`;
+$('#vs').innerHTML = scenes([
+  V(person(90, 110, C3[0]) + person(160, 88, C3[1]) + person(230, 110, C3[2]) + person(125, 180, C3[1]) + person(195, 180, C3[0]) + bars(300, 140, 25, 96, '#2A7A50') + `<rect x="670" y="36" width="112" height="204" rx="16" fill="#192890"/><rect x="679" y="54" width="94" height="160" rx="4" fill="#fff"/><circle cx="726" cy="118" r="24" fill="#D92D20"/><text x="726" y="172" text-anchor="middle" font-family="Inter" font-size="14" font-weight="600" fill="#192890">Recording</text><text x="726" y="192" text-anchor="middle" font-family="Inter" font-size="14" fill="#5B6577">Offline</text>`),
+  V(lines()), V(lines(['Topic', 0, 'Decision', 0])),
+  V(`<g class="draw" style="--i:0"><rect x="40" y="36" width="210" height="88" rx="8" fill="#fff" stroke="#C3CDE2"/>${T(58, 62, 'Meeting record')}<rect x="58" y="78" width="160" height="8" rx="4" fill="#E8A838"/><rect x="58" y="96" width="120" height="8" rx="4" fill="#C3CDE2"/></g><g class="draw" style="--i:1"><rect x="40" y="152" width="210" height="88" rx="8" fill="#fff" stroke="#C3CDE2"/>${T(58, 178, 'Village forest map')}<path d="M62 204q44-20 82-2t84-6v30H62z" fill="#BFDCCB" stroke="#2A7A50" stroke-width="1.5"/></g><g class="draw" style="--i:2" fill="none" stroke="#4E72D6" stroke-width="3"><path d="M262 80C330 80 340 138 418 138M262 196C330 196 340 138 418 138M408 129l11 9-11 9"/></g><g class="draw" style="--i:3">${doc}</g>`),
+  V(`<g transform="translate(-400 0)">${doc}</g>` + bars(380, 138, 12, 84, '#2A7A50') + person(610, 72, C3[1]) + person(680, 56, C3[0]) + person(750, 72, C3[2]) + `<g class="draw" style="--i:4"><rect x="572" y="168" width="220" height="46" rx="23" fill="#2A7A50"/><text x="682" y="197" text-anchor="middle" font-family="Inter" font-size="17" font-weight="700" fill="#fff">✓ Village approves</text></g>`)
+]);
+
+/* ── slide 8: schematic district. Only the night lights are real imagery ── */
+const ppl = [[80,150,16],[170,60,11],[200,170,24],[330,90,14],[440,190,20],[350,240,12],[130,290,18],[300,350,10],[430,330,13],[250,260,9]];
+const pin = ([x, y], i) => `<g class="pins" transform="translate(${x} ${y})"><circle style="--i:${i}" r="13" fill="#A3620C"/><circle style="--i:${i}" r="5" fill="#fff"/></g>`;
+const M = s => `<svg viewBox="0 0 512 412" style="width:100%;height:100%;display:block"><path d="M40 70Q140 14 260 34Q390 50 474 76Q500 210 462 340Q370 396 250 388Q96 384 54 290Q20 170 40 70Z" fill="#fff" stroke="#192890" stroke-opacity=".35" stroke-width="2"/>${s}</svg>`;
+$('#mstage').innerHTML = scenes([
+  M([[120,90],[395,120],[255,330],[90,220],[300,180],[420,270],[180,130],[340,300],[150,340],[290,90]].map(pin).join('')),
+  M('<g class="pins" fill="#4E72D6" fill-opacity=".75">' + ppl.map((p, i) => `<circle style="--i:${i}" cx="${p[0]}" cy="${p[1]}" r="${p[2] * 1.35}"/>`).join('') + '</g>'),
+  '<img src="media/ai-labs/nightlights.jpg" alt="Night-time lights over Bihar seen from space" />',
+  M(`<path d="M120 300L350 130" stroke="#5B6577" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/><path d="M120 300C140 372 280 366 340 316S452 236 420 178 378 148 350 130" fill="none" stroke="#A3620C" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="300" r="15" fill="#4E72D6"/>${pin([350,130],2)}${T(68, 272, 'Village')}${T(324, 104, 'Market')}<text x="186" y="206" font-family="Inter" font-size="15" font-weight="600" fill="#5B6577" text-anchor="middle">Straight line</text>${T(372, 316, 'By road')}`)
+]);
+const mcaps = ['Illustration: each pin is a village market', 'Illustration: larger circles are places where more people live', 'Night-time lights over Bihar (NASA VIIRS): brighter areas tend to have more economic activity', 'Illustration: a market can look close on a map and still be a long walk by road'];
+const pick = i => { on($$('.mrow'), i); on($$('#mstage .scene'), i); $('#mcap').textContent = mcaps[i]; };
+$$('.mrow').forEach((b, i) => b.onclick = () => pick(i)); pick(2);
+
+/* ── slide 10: illustrated stall ── */
+const pile = (cx, r, c, s) => { let o = ''; for (let row = 0; row < 4; row++) for (let k = 0; k < 4 - row; k++) o += `<circle cx="${cx + (k - (3 - row) / 2) * r * 1.8}" cy="${264 - row * r * 1.5}" r="${r}" fill="${c}" stroke="${s}" stroke-width="1.5"/>`; return o; };
+const foods = [[85, 'Tomato', '#D9402F', '#A52A1D', .62], [220, 'Potato', '#C9A066', '#94703C', .9], [355, 'Onion', '#A8456F', '#7A2C4E', .4]];
+$('#stall').innerHTML = `<svg viewBox="0 0 440 388"><g fill="#8A6A45"><rect x="18" y="64" width="9" height="290"/><rect x="413" y="64" width="9" height="290"/></g><path d="M14 64H426L440 20H0Z" fill="#A3620C"/><g fill="#FBF1E2">${[1, 3, 5, 7].map(i => `<path d="M${14 + i * 51.5} 64H${14 + (i + 1) * 51.5}L${(i + 1) * 55} 20H${i * 55}Z"/>`).join('')}</g><rect x="10" y="280" width="420" height="70" rx="5" fill="#7A5A36"/>${foods.map(f => pile(f[0], 15, f[2], f[3])).join('')}
+  ${foods.map((f, i) => `<g class="hl name" style="--i:${i}"><rect x="${f[0] - 60}" y="162" width="120" height="122" fill="none" stroke="#192890" stroke-width="3" rx="4"/><rect x="${f[0] - 61.5}" y="134" width="123" height="29" rx="4" fill="#192890"/><text x="${f[0]}" y="154" text-anchor="middle" font-family="Inter" font-size="15" font-weight="700" fill="#fff">${f[1]}</text></g><g class="hl amt" style="--i:${i}"><text x="${f[0]}" y="309" text-anchor="middle" font-family="Inter" font-size="14" font-weight="700" fill="#fff">Amount</text><rect x="${f[0] - 50}" y="320" width="100" height="12" rx="6" fill="#fff" fill-opacity=".35"/><rect x="${f[0] - 50}" y="320" width="${f[4] * 100}" height="12" rx="6" fill="#fff"/></g>`).join('')}
+  <g class="phone"><rect x="145" y="128" width="150" height="196" rx="14" fill="none" stroke="#0e2145" stroke-width="10"/><circle cx="220" cy="306" r="8" fill="#D92D20"/></g></svg>`;
+
+/* ── beats: arrow keys walk through a slide's steps, and clicking a step jumps to it ── */
+$$('section[data-steps]').forEach(sec => {
+  for (let i = 1; i < +sec.dataset.steps; i++) { const f = document.createElement('span'); f.className = 'fragment beat'; f.dataset.fragmentIndex = i - 1; sec.append(f); }
+  $$('[data-step]', sec).forEach(el => el.addEventListener('click', () => Reveal.navigateFragment(+el.dataset.step - 1)));
+});
+function beat(sec) {
+  if (!sec || !sec.dataset.steps) return;
+  const n = $$('.beat.visible', sec).length;
+  $$('[data-step]:not(.ask)', sec).forEach(e => e.classList.toggle('on', +e.dataset.step === n));
+  $$('.scene', sec).forEach(e => e.classList.toggle('on', +e.dataset.scene === n));
+  $$('[data-upto]', sec).forEach(e => e.classList.toggle('on', n >= +e.dataset.upto));
+  const sv = $('#survey', sec), st = $('#stall', sec);
+  if (sv) { sv.classList.toggle('whole', n === 1); $('#surveycap').textContent = n ? 'Bamboo in Gadchiroli, mapped by density' : 'Illustration: a field team reaches only small patches'; }
+  if (st) { st.className = 'stage s' + n; $('#m1').classList.toggle('on', n === 1); $('#m2').classList.toggle('on', n === 2); }
+}
+$$('[data-go]').forEach(b => b.onclick = () => Reveal.slide(+b.dataset.go));
+
+/* ── count-up ── */
+function countUp(sec) {
+  $$('[data-count]', sec).forEach(el => {
+    const to = +el.dataset.count, dec = el.dataset.dec ? +el.dataset.dec : (to % 1 ? 1 : 0), t0 = performance.now(), id = el._run = (el._run || 0) + 1;
+    const put = v => el.textContent = (el.dataset.pre || '') + v.toLocaleString('en-IN', {minimumFractionDigits:dec, maximumFractionDigits:dec}) + (el.dataset.suf || '');
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return put(to);
+    (function f(t) { if (el._run !== id) return; const p = Math.min(Math.max((t - t0) / 1400, 0), 1); put(to * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(f); })(t0);
+  });
+}
+
+/* ── magnifier (accounts for Reveal's canvas scaling) ── */
+$$('.zoomable').forEach(z => {
+  const lens = document.createElement('div'); lens.className = 'lens'; z.append(lens);
+  z.addEventListener('pointermove', e => {
+    const r = z.getBoundingClientRect(), k = r.width / z.offsetWidth, x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k, m = +z.dataset.zoom, R = 92;
+    lens.style.backgroundImage = $$('img', z).filter(i => i.style.opacity !== '0').reverse().map(i => `url("${i.src}")`).join(',');
+    lens.style.backgroundSize = `${z.offsetWidth * m}px ${z.offsetHeight * m}px`;
+    lens.style.backgroundPosition = `${R - x * m}px ${R - y * m}px`;
+    lens.style.left = x - 95 + 'px'; lens.style.top = y - 95 + 'px'; lens.style.opacity = 1;
+  });
+  z.addEventListener('pointerleave', () => lens.style.opacity = 0);
+});
+
+/* ── slide 9: zone filter ── */
+['base.jpg', 'urban.png', 'growth.png', 'intermediate.png', 'underserved.png', 'sparse.png'].forEach(f => { const i = new Image(); i.src = 'media/ai-labs/zones-' + f; i.alt = ''; i.dataset.layer = f.split('.')[0]; i.style.opacity = 0; $('#zmap').insertBefore(i, $('#zmap .lens')); });
+const zone = z => { $$('.zk').forEach(b => b.classList.toggle('on', b.dataset.z === z)); $$('#zmap img').forEach(i => { const l = i.dataset.layer; i.style.opacity = !l ? (z ? 0 : 1) : (z && (l === 'base' || l === z) ? 1 : 0); }); };
+$$('.zk').forEach(b => b.onclick = () => zone(b.classList.contains('on') ? '' : b.dataset.z)); zone('');
+
+/* ── slide 5: trunk width, scaled from the deck's worked example (600 of 4,000 px at 2 m = 39.1 cm) ── */
+const dbh = () => { const p = +$('#px').value, d = +$('#dist').value; $('#pxv').textContent = p.toLocaleString('en-IN'); $('#dv').textContent = d.toFixed(1); $('#dbh').textContent = (39.1 * (p / 600) * (d / 2)).toFixed(1) + ' cm'; };
+$('#px').oninput = $('#dist').oninput = dbh;
+
+/* ── slide 11: donut and look-alike pairs ── */
+const share = [70.4, 29.6], L = 2 * Math.PI * 80;
+$$('#donut circle').forEach((c, i) => { c.style.strokeDasharray = `${L * share[i] / 100 - 3} ${L}`; c.style.strokeDashoffset = i ? -L * share[0] / 100 : 0; });
+const slice = k => { $$('#donut circle').forEach((c, i) => c.style.strokeWidth = i === k ? 40 : 32); on($$('.dk'), k); $('#dnum').textContent = share[k] + '%'; $('#dlab').textContent = ['kept', 'removed'][k]; };
+$$('#donut [data-k]').forEach(e => e.onpointerenter = e.onclick = e.onfocus = () => slice(+e.dataset.k)); slice(0);
+const house = (door, dx = 0, extra = '') => `<svg viewBox="0 0 104 74"><rect y="54" width="104" height="20" fill="#B9D3A4"/>${extra}<g transform="translate(${dx} 0)"><rect x="28" y="32" width="48" height="30" fill="#E9D3B0"/><path d="M22 34L52 12l30 22z" fill="#A5543A"/><rect x="${door}" y="43" width="11" height="19" fill="#5A4030"/><rect x="${93 - door}" y="40" width="10" height="9" fill="#4E72D6"/></g></svg>`;
+$('#pA').innerHTML = house(36) + house(36, 5);
+$('#pB').innerHTML = house(36) + house(57, 0, '<circle cx="90" cy="30" r="13" fill="#4C8A54"/><rect x="88" y="40" width="4" height="18" fill="#6B4A32"/>');
+const review = m => { on($$('#pairs .seg button'), m); $('#pA svg:last-child').classList.add('del'); $('#pB svg:last-child').classList.toggle('del', !m); const v = $$('#pairs .verdict'); v[0].textContent = '✓ Repeat removed'; v[1].textContent = m ? '✓ Both kept' : '✕ One wrongly deleted'; v[1].classList.toggle('bad', !m); };
+$$('#pairs .seg button').forEach((b, i) => b.onclick = () => review(i)); review(0);
+
+/* ── slide 12 ── */
+const col = ['#2A7A50', '#E8A838', '#4E72D6', '#A3620C'];
+$('#plat svg').innerHTML = [0, 1, 2, 3].map(i => `<g class="layer"><path d="M145 ${128 - i * 28}L265 ${158 - i * 28} 145 ${188 - i * 28} 25 ${158 - i * 28}Z" fill="${col[i]}" fill-opacity=".85" stroke="#fff" stroke-width="2"/></g>`).join('') + '<path d="M145 74V24" stroke="#192890" stroke-width="3"/><circle cx="145" cy="15" r="11" fill="#192890"/><circle cx="145" cy="15" r="4" fill="#fff"/>';
+const layers = $$('#plat .layer'), keys = $$('#plat button');
+keys.forEach((b, i) => b.onclick = () => { b.classList.toggle('on'); layers[i].classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); }); keys[0].click();
+const says = ['<b>Satellite:</b> covers whole districts, but our 10-metre maps cannot pick out single trees', '<b>Drone:</b> can pick out single trees, but each flight covers a small area', '<b>Field records:</b> what people note on the ground, used to check the results'];
+const say = i => { on($$('#tri3 button'), i); $('#say').innerHTML = says[i]; };
+$$('#tri3 button').forEach((b, i) => b.onclick = () => say(i)); say(0);
+
+/* ── header ── */
+function header() {
+  const sec = Reveal.getCurrentSlide(), h = $('#g-header'), lab = sec && sec.dataset.label;
+  if (!lab) return h.style.display = 'none';
+  const k = Reveal.getScale(), r = $('.slides').getBoundingClientRect(), top = Math.max(r.top, 0);
+  h.style.display = 'flex'; h.style.height = top + 56 * k + 'px'; h.style.padding = `${top}px ${Math.max(r.left, 0) + 64 * k}px 0`;
+  $('#g-label').textContent = lab; $('#g-label').style.fontSize = 14 * k + 'px'; $('#g-header img').style.height = 30 * k + 'px';
+}
+const enter = e => { header(); beat(e.currentSlide); countUp(e.currentSlide); };
+Reveal.on('ready', enter); Reveal.on('slidechanged', enter); Reveal.on('resize', header);
+['fragmentshown', 'fragmenthidden'].forEach(t => Reveal.on(t, () => beat(Reveal.getCurrentSlide())));
+
+Reveal.initialize({ hash:true, transition:'fade', transitionSpeed:'fast', controls:true, controlsTutorial:false, progress:true, center:false, width:1280, height:720, margin:0, minScale:.2, maxScale:3, plugins:[RevealNotes] });
+</script>
+</body>
+</html>
